@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sand Art Simulator | VishwaNova 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loader"><div class="loader-inner"><div class="sand-loader">⌛</div><p>Sifting sand...</p></div></div>
+    <div id="cursor"></div><div id="cursor-trail"></div>
+    <audio id="bg-audio" loop></audio>
+    <button id="audio-toggle">🎵</button>
+    <div id="app">
+        <header>
+            <h1>Sand <span>Art</span> Bottle</h1>
+            <p>Pour, tilt, and create beautiful layers</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="palette">
+                <h3>Colors</h3>
+                <div class="colors" id="color-palette"></div>
+                <div class="tools">
+                    <button id="btn-shake" title="Shake bottle">📳 Shake</button>
+                    <button id="btn-clear" title="Empty bottle">🗑️ Empty</button>
+                    <button id="btn-fill" title="Auto fill layer">⬇️ Fill</button>
+                    <button id="btn-save" title="Save Art">💾 Save</button>
+                </div>
+            </div>
+            
+            <div class="bottle-container">
+                <canvas id="canvas"></canvas>
+                <div class="bottle-overlay"></div>
+            </div>
+            
+            <div class="controls">
+                <h3>Tilt Bottle</h3>
+                <div class="tilt-pad" id="tilt-pad">
+                    <div class="tilt-indicator" id="tilt-indicator"></div>
+                </div>
+                <p class="hint">Use arrow keys or drag</p>
+                <div class="stats">
+                    <div>Particles: <span id="stat-count">0</span></div>
+                    <div>Layers: <span id="stat-layers">0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="github-badge">
+        <a href="https://github.com/AmarVivworeel-hackathon" target="_blank">⭐ GitHub</a>
+        <span>VishwaNova 2026</span>
+    </footer>
+    <script src="script.js"></script>
+
+    <!-- Audio System -->
+    <div id="audio-controls" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 50%; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+        <svg id="audio-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </div>
+    <audio id="bg-audio" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_c3523e4198.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const audioControls = document.getElementById('audio-controls');
+        const audioIcon = document.getElementById('audio-icon');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            } else {
+                audio.play().then(() => {
+                    audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+                }).catch(e => console.log("Playback failed"));
+            }
+            isPlaying = !isPlaying;
+        }
+
+        audioControls.addEventListener('click', toggleAudio);
+
+        // Global interaction listener for autoplay
+        document.addEventListener('click', () => {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+                });
+            }
+        }, { once: true });
+    </script>
+    </body>
+</html>
